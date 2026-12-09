@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Following the Ripple: Vital Voices Impact Dashboard</title>
+<meta name="claude:search" content="Interactive dashboard of a university team’s analysis of Vital Voices alumnae survey data. Explore leadership confidence before and after programs, program and region comparisons, the ripple effect of mentoring and training, and gaps in the evidence pyramid. Teal, clean report-style layout.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#f4f9f7;--card:#fff;--ink:#12302f;--mute:#4f6b69;--line:#d3e3df;--teal:#0f5c60;--mint:#bfe3da;--amber:#c47a0a;--amberbg:#fbeed6;--bar:#2b8a8a;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1f1f;--card:#14302f;--ink:#e6f3f0;--mute:#9bbab5;--line:#25504d;--teal:#7fd1c4;--mint:#1d4a47;--amber:#f0b04a;--amberbg:#3b2d12;--bar:#4fb3ac}}
+:root[data-theme="dark"]{--bg:#0d1f1f;--card:#14302f;--ink:#e6f3f0;--mute:#9bbab5;--line:#25504d;--teal:#7fd1c4;--mint:#1d4a47;--amber:#f0b04a;--amberbg:#3b2d12;--bar:#4fb3ac}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Source Sans 3",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{background:var(--teal);color:#fff;padding:44px 0 36px;position:relative;overflow:hidden}
+:root[data-theme="dark"] header,:root:not([data-theme="light"]) header{--hd:1}
+@media (prefers-color-scheme:dark){header{background:#0b3a3c;color:#e6f3f0}}
+header svg{position:absolute;right:-60px;top:-60px;width:420px;height:420px;opacity:.28}
+header h1{font-size:clamp(2rem,5vw,3.2rem);max-width:640px}
+header p{max-width:560px;margin:12px 0 0;font-size:1.1rem;opacity:.92}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:12px 12px;color:var(--mute);text-decoration:none;white-space:nowrap;font-weight:600;font-size:.95rem}
+nav a:hover,nav a:focus-visible{color:var(--teal);outline:none;box-shadow:inset 0 -3px var(--teal)}
+section{padding:44px 0 8px}
+section>.wrap>h2{font-size:1.7rem;margin-bottom:6px}
+.lead{color:var(--mute);max-width:640px;margin:0 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.kpi b{display:block;font:700 2rem/1 "Bricolage Grotesque",sans-serif;color:var(--teal)}
+.kpi span{font-size:.9rem;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}header svg{opacity:.15}}
+.pyr{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pyr button{border:0;cursor:pointer;color:var(--ink);background:var(--mint);font:600 .95rem "Source Sans 3",sans-serif;padding:11px 8px;clip-path:polygon(4% 0,96% 0,100% 100%,0 100%);transition:background .15s}
+.pyr button[aria-pressed=true]{background:var(--teal);color:#fff}
+:root[data-theme="dark"] .pyr button[aria-pressed=true]{color:#0d1f1f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pyr button[aria-pressed=true]{color:#0d1f1f}}
+.pyr button:focus-visible{outline:3px solid var(--amber)}
+.big{font:700 2.6rem/1 "Bricolage Grotesque",sans-serif;color:var(--teal)}
+.meter{height:10px;background:var(--mint);border-radius:5px;overflow:hidden;margin:6px 0 14px}
+.meter i{display:block;height:100%;background:var(--teal)}
+.tabs{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 12px;border-radius:20px;font:600 .9rem "Source Sans 3",sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+:root[data-theme="dark"] .tabs button[aria-pressed=true]{color:#0d1f1f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tabs button[aria-pressed=true]{color:#0d1f1f}}
+.row{display:grid;grid-template-columns:minmax(120px,210px) 1fr 74px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.row:last-child{border:0}
+.row.flag .nm{color:var(--amber);font-weight:600}
+.track{position:relative;height:22px}
+.track:before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:var(--line)}
+.seg{position:absolute;top:9px;height:4px;background:var(--bar);border-radius:2px}
+.flag .seg{background:var(--amber)}
+.dot{position:absolute;top:4px;width:14px;height:14px;border-radius:50%;margin-left:-7px}
+.d0{background:var(--card);border:3px solid var(--bar)}
+.d1{background:var(--bar)}
+.flag .d0{border-color:var(--amber)}.flag .d1{background:var(--amber)}
+.val{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:16px;font-size:.85rem;color:var(--mute);margin-bottom:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.bars .row{grid-template-columns:minmax(140px,230px) 1fr 60px}
+.bar{height:16px;background:var(--bar);border-radius:3px}
+.note{font-size:.88rem;color:var(--mute);margin-top:12px}
+.warn{background:var(--amberbg);border-radius:12px;padding:16px 20px}
+ul{margin:8px 0 0;padding-left:20px}li{margin:6px 0}
+footer{padding:40px 0 60px;color:var(--mute);font-size:.88rem}
+@media(max-width:560px){.row{grid-template-columns:1fr 62px}.row .track{grid-column:1/-1;order:3}.row .val{order:2}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="200" cy="200" r="40"/><circle cx="200" cy="200" r="90"/><circle cx="200" cy="200" r="145"/><circle cx="200" cy="200" r="195"/></svg>
+<div class="wrap">
+<h1>Following the ripple: how Vital Voices alumnae grow and lift others</h1>
+<p>An interactive view of 16 years of alumnae survey data, from the Vital QUESTions team at the University of Maryland.</p>
+</div>
+</header>
+<nav><div class="wrap"><a href="#pyramid">Evidence</a><a href="#confidence">Confidence</a><a href="#programs">Programs</a><a href="#regions">Regions</a><a href="#ripple">Ripple</a><a href="#next">Limits and next steps</a></div></nav>
+
+<main>
+<div class="wrap"><div class="kpis">
+<div class="kpi"><b>+9</b><span>points of confidence after programs (74 to 83 of 100)</span></div>
+<div class="kpi"><b>530</b><span>impact surveys kept from about 1,100</span></div>
+<div class="kpi"><b>4,849</b><span>women linked to their surveys, in 161 countries</span></div>
+<div class="kpi"><b>~100</b><span>people trained by a typical alumna (median)</span></div>
+</div></div>
+
+<section id="pyramid"><div class="wrap">
+<h2>What the data shows at each level</h2>
+<p class="lead">Vital Voices measures impact on a five-level pyramid. Select a level to see what we found and how many surveys asked about it.</p>
+<div class="grid2">
+<div class="card pyr" id="pyr"></div>
+<div class="card" id="pdetail" aria-live="polite"></div>
+</div>
+</div></section>
+
+<section id="confidence"><div class="wrap">
+<h2>Confidence rises across all six measures</h2>
+<p class="lead">Average self-rated score from 0 to 100, before versus after programs. After includes surveys taken right after and at follow-up.</p>
+<div class="card">
+<div class="legend"><span><i style="background:var(--card);border:3px solid var(--bar)"></i>Before</span><span><i style="background:var(--bar)"></i>After</span></div>
+<div id="lc"></div>
+<p class="note">A regression controlling for question, program and region found +8.9 points (95% CI +6.9 to +10.9, p &lt; 0.001). The share choosing the top answer rose from 26% to 43%, with odds about 2.1 times higher.</p>
+</div>
+</div></section>
+
+<section id="programs"><div class="wrap">
+<h2>Which programs move confidence the least</h2>
+<p class="lead">19 programs had both a before and an after survey. Programs that start high have less room to grow, so you can also rank by the share of the remaining gap each one closed.</p>
+<div class="card">
+<div class="tabs" role="group" aria-label="Sort programs">
+<button data-s="ng" aria-pressed="true">Share of gap closed</button>
+<button data-s="gain" aria-pressed="false">Points gained</button>
+<button data-s="before" aria-pressed="false">Starting score</button>
+</div>
+<div class="legend"><span><i style="background:var(--card);border:3px solid var(--bar)"></i>Before</span><span><i style="background:var(--bar)"></i>After</span><span><i style="background:var(--amber)"></i>Four lowest to review</span></div>
+<div id="prog"></div>
+<p class="note">Right column shows the value for the selected sort. Each program needed 30 or more scored answers on both sides. VV GROW reflects only its 2023 cohort. This is a starting point for review, not a verdict.</p>
+</div>
+</div></section>
+
+<section id="regions"><div class="wrap">
+<h2>Change by region</h2>
+<p class="lead">Compare each region’s change rather than its raw score. Before programs, only 8% of answers in East Asia and the Pacific used the top option, versus 37% in Sub-Saharan Africa.</p>
+<div class="card">
+<div class="tabs" role="group" aria-label="Sort regions">
+<button data-s="gain" aria-pressed="true">Points gained</button>
+<button data-s="ng" aria-pressed="false">Share of gap closed</button>
+</div>
+<div id="reg"></div>
+<p class="note">Seven named regions shown. Regions cover 40% of answers; the rest are mixed, global or unknown.</p>
+</div>
+</div></section>
+
+<section id="ripple"><div class="wrap">
+<h2>The ripple effect</h2>
+<p class="lead">A typical alumna reports mentoring about 30 people and training about 100. The chart shows the average per respondent (outliers capped) by where and how.</p>
+<div class="grid2">
+<div class="card bars" id="rip"></div>
+<div class="card">
+<h3>More signs of action</h3>
+<ul>
+<li><b>1 in 3</b> took on a new or bigger leadership role (213 answers, 11 surveys).</li>
+<li><b>28%</b> were published or featured in media (152 answers, 8 surveys).</li>
+<li><b>47%</b> took collective action with other alumnae (64 answers, 2 surveys).</li>
+<li><b>68 of 100</b> average progress on their own goals (2,171 answers, 64 surveys).</li>
+<li><b>About 7</b> new professional connections per woman (median, 23 surveys).</li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="next"><div class="wrap">
+<h2>Limits and next steps</h2>
+<div class="grid2" style="margin-top:14px">
+<div class="warn"><h3>Read with care</h3>
+<ul>
+<li>Results are self-reported and show patterns, not proof of cause.</li>
+<li>The export holds answer totals, so individual women can’t be followed.</li>
+<li>Before and after groups may be different women.</li>
+<li>Systems change rests on 2 surveys; ripple on about 390 respondents.</li>
+</ul></div>
+<div class="card"><h3>Recommendations</h3>
+<ul>
+<li>Lead donor stories with the ripple.</li>
+<li>Review the four lowest-gain programs, starting with VV GROW.</li>
+<li>Add a standard set of level 3 to 5 questions to every post-program survey.</li>
+<li>Share answer-level data linked to response IDs.</li>
+</ul>
+<p class="note"><b>1,452</b> women already took a before and after survey for the same program. <b>271</b> have surveys spanning 5 or more years.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Built from the Vital QUESTions final report, presentation and cleaned data workbook (BMGT394H). Team: Savya Miriyala, Sebastian Cantarilho, Maya Cheriathundam, Dhruva Chakravarthi, Arya Mahajan.</div></footer>
+
+<script>
+var LV=[
+{k:"L5",n:"Ripple effect",p:12,s:65,t:"A typical alumna mentored about 30 people and trained about 100.",d:"Self-reported, may span several years, and the same person can appear in both counts."},
+{k:"L4",n:"Systems change",p:1,s:7,t:"47% reported collective action with other alumnae.",d:"Based on 64 answers from only 2 surveys, so treat it as an early signal."},
+{k:"L3",n:"Behavior",p:24,s:127,t:"34% took a new or more senior leadership role; 28% were featured in media.",d:"213 answers from 11 surveys and 152 answers from 8 surveys."},
+{k:"L2",n:"Learning",p:90,s:475,t:"Confidence rose from 73.7 to 82.7 (+9.0 points).",d:"7,946 answers before and 7,362 after. Our most reliable result."},
+{k:"L1",n:"Activity",p:0,s:0,t:"4,849 women in 161 countries linked to the surveys they took.",d:"Attendance is tracked in Salesforce, not in the surveys, so no survey asks about it."}];
+var W=[56,68,80,92,100],cur=3;
+function pyr(){var h="";LV.forEach(function(l,i){h+='<button style="width:'+W[i]+'%" data-i="'+i+'" aria-pressed="'+(i==cur)+'">'+l.k+" "+l.n+"</button>"});
+document.getElementById("pyr").innerHTML=h;var l=LV[cur];
+document.getElementById("pdetail").innerHTML='<h3>'+l.k+" "+l.n+'</h3><div class="meter" role="img" aria-label="'+l.p+'% of surveys ask"><i style="width:'+l.p+'%"></i></div><p style="margin:0 0 14px;color:var(--mute)">'+(l.k=="L1"?"Not asked in surveys":l.p+"% of 530 surveys ask about this ("+l.s+" surveys)")+'</p><p class="big" style="font-size:1.5rem;line-height:1.25">'+l.t+'</p><p class="note">'+l.d+'</p>';}
+document.getElementById("pyr").onclick=function(e){var b=e.target.closest("button");if(b){cur=+b.dataset.i;pyr();document.querySelector('#pyr [aria-pressed=true]').focus()}};
+pyr();
+function dumb(id,rows,min,max,key,fmt){var h="";function x(v){return((v-min)/(max-min)*100).toFixed(1)}
+rows.forEach(function(r){h+='<div class="row'+(r.f?" flag":"")+'"><span class="nm">'+r.n+'</span><div class="track" role="img" aria-label="'+r.n+": "+r.b+" to "+r.a+'"><i class="seg" style="left:'+x(r.b)+"%;width:"+(x(r.a)-x(r.b))+'%"></i><i class="dot d0" style="left:'+x(r.b)+'%"></i><i class="dot d1" style="left:'+x(r.a)+'%"></i></div><span class="val">'+fmt(r)+"</span></div>"});
+document.getElementById(id).innerHTML=h}
+var LC=[["Confidence as a woman leader",72.2,84.2],["Confidence to take on new leadership roles",73.0,82.1],["Confidence to make a positive community impact",77.7,85.0],["Confidence to follow through on plans and goals",70.6,82.0],["Confidence to mobilize support and resources",64.3,77.7]].map(function(r){return{n:r[0],b:r[1],a:r[2],g:r[2]-r[1]}});
+dumb("lc",LC,55,95,"g",function(r){return"+"+r.g.toFixed(1)});
+var P=[["VV GROW",75.2,75.278,.003,0.078],["Crisis Readiness",85.795,86.25,.032,.455],["Google.org Impact Challenge for Women and Girls",65.341,72.083,.195,6.742],["VAV Virtual Training",81.031,84.797,.199,3.766],["Next Movers",72.794,79.167,.234,6.373],["Global Ambassadors Program",75.806,81.579,.239,5.772],["Vital Voices Global Fellowship",71.559,78.657,.25,7.098],["WomenLead India",71.053,79.284,.284,8.231],["Justice Institutes",77.859,84.777,.312,6.918],["2024 Fortune",73.75,83.163,.359,9.413],["Voices That Inspire",71.564,81.792,.36,10.228],["Fortune–State Dept. Mentoring Partnership",75.689,85.205,.391,9.516],["HERLead",79.408,87.758,.405,8.35],["VVEngage",78.646,87.429,.411,8.783],["VV Visionaries",71.606,83.389,.415,11.783],["Bold Movers",66.447,80.444,.417,13.996],["Global Mentoring Walks",72.901,85.888,.479,12.987],["Voices Against Violence",72.843,85.995,.484,13.153],["Grassroots Voices",74.502,87.989,.529,13.486]].map(function(r,i){return{n:r[0],b:r[1],a:r[2],ng:r[3],gain:r[4],before:r[1],f:i<4}});
+var ps="ng";
+function fmtp(r){return ps=="ng"?Math.round(r.ng*100)+"%":ps=="gain"?"+"+r.gain.toFixed(1):r.b.toFixed(0)}
+function drawP(){var s=P.slice().sort(function(a,b){return ps=="before"?b.before-a.before:a[ps]-b[ps]});
+if(ps=="before")s.reverse(),s.reverse();dumb("prog",s,60,92,ps,fmtp)}
+drawP();
+document.querySelectorAll("#programs .tabs button").forEach(function(b){b.onclick=function(){ps=b.dataset.s;document.querySelectorAll("#programs .tabs button").forEach(function(o){o.setAttribute("aria-pressed",o==b)});drawP()}});
+var R=[["East Asia and Pacific",61.477,74.49,.338,13.013],["Europe and Central Asia",68.342,77.479,.289,9.137],["Middle East and North Africa",72.256,85.872,.491,13.616],["South Asia",72.771,80.976,.301,8.204],["Latin America and Caribbean",74.689,82.404,.305,7.715],["North America",76.564,85.038,.362,8.473],["Sub-Saharan Africa",78.968,85.963,.333,6.995]].map(function(r){return{n:r[0],b:r[1],a:r[2],ng:r[3],gain:r[4]}});
+var rs="gain";
+function drawR(){var s=R.slice().sort(function(a,b){return b[rs]-a[rs]});dumb("reg",s,55,92,rs,function(r){return rs=="ng"?Math.round(r.ng*100)+"%":"+"+r.gain.toFixed(1)})}
+drawR();
+document.querySelectorAll("#regions .tabs button").forEach(function(b){b.onclick=function(){rs=b.dataset.s;document.querySelectorAll("#regions .tabs button").forEach(function(o){o.setAttribute("aria-pressed",o==b)});drawR()}});
+var RP=[["Training, outside own organization",57.1],["Training, inside own organization",29.8],["Mentoring, outside own organization",28.9],["Mentoring, inside own organization",14.9]];
+document.getElementById("rip").innerHTML='<h3 style="margin-bottom:8px">People per respondent</h3>'+RP.map(function(r){return'<div class="row"><span>'+r[0]+'</span><div class="bar" style="width:'+(r[1]/60*100)+'%"></div><span class="val">'+r[1].toFixed(0)+"</span></div>"}).join("")+'<p class="note">Averages with extreme answers capped at the 95th percentile. Medians after removing outliers: 31 mentored, 100 trained.</p>';
+</script>
+</body>
+</html>
